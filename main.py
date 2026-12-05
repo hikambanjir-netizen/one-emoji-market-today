@@ -20,6 +20,7 @@ def main():
     assert len(EMOJI) == 1, "entry must be exactly one emoji"
     with open("/output/entry.txt", encoding="utf-8") as f:
         assert f.read() == EMOJI, "output must be exactly the one emoji"
+    assert os.path.getsize("/output/entry.txt") == 4, "output must be exactly 4 bytes (no newline)"
 
 
 if __name__ == "__main__":
